@@ -1,0 +1,40 @@
+<odoo>
+    <record id="view_todo_task_form_custom" model="ir.ui.view">
+        <field name="name">todo.task.form</field>
+        <field name="model">todo.task</field>
+        <field name="arch" type="xml">
+            <form string="To-Do Task">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="description"/>
+                        <field name="due_date"/>
+                        <field name="is_done"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_todo_task_list_custom" model="ir.ui.view">
+        <field name="name">todo.task.list</field>
+        <field name="model">todo.task</field>
+        <field name="arch" type="xml">
+            <list string="To-Do Tasks">
+                <field name="name" string="Nhiệm vụ"/>
+                <field name="description" string="Mô tả"/>
+                <field name="due_date" string="Ngày đến hạn"/>
+                <field name="is_done" string="Đã hoàn thành"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_todo_task_action_custom" model="ir.actions.act_window">
+        <field name="name">To-Do Tasks</field>
+        <field name="res_model">todo.task</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_todo" name="Todo List" sequence="10"/>
+    <menuitem id="menu_todo_task" name="Task" parent="menu_todo" action="view_todo_task_action_custom"/>
+</odoo>
